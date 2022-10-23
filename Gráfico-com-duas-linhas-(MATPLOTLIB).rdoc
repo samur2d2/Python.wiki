@@ -80,3 +80,44 @@ E então chamar a função que mostra a janela do gráfico.
     ploter.plot(xSET,ySET)
     ploter.plot(xPID,yPID)
     ploter.show()
+
+== Código completo plotando dois gráficos e atualizando automaticamente:
+=== Como os dados estão sendo salvos:
+https://user-images.githubusercontent.com/82621923/197411507-7e1fcfaa-6ea1-4f96-83c0-621fc45fcc3d.png
+    #VOCÊ DEVE CRIAR DOIS ARQUIVOS PARA SEREM AS FONTES DE DADOS.
+    import matplotlib.pyplot as plotter
+    from matplotlib.animation import FuncAnimation
+
+    lerDadosPID = "dadosPID_23102022.txt"
+    lerDadosSET = "dadosSET_23102022.txt"
+
+    fig, ax = plotter.subplots()
+
+    def animar(i):
+        xPID, yPID = [], []
+        xSET, ySET = [], []
+
+        with open(lerDadosPID, 'r') as fonte:
+            dadosPID = fonte.read()
+        for linha in dadosPID.split('; '):
+            if len(linha) == 0:
+                continue
+            xi, yi = linha.split(',')
+            xPID.append(xi)
+            yPID.append(float(yi))
+
+        with open(lerDadosSET, 'r') as fonte:
+            dadosSET = fonte.read()
+        for linha in dadosSET.split('; '):
+            if len(linha) == 0:
+                continue
+            xi, yi = linha.split(',')
+            xSET.append(xi)
+            ySET.append(float(yi))
+
+        ax.clear()
+        ax.plot(xSET,ySET)
+        ax.plot(xPID,yPID)
+
+    ani = FuncAnimation(fig, animar, interval = 1000)
+    plotter.show()
