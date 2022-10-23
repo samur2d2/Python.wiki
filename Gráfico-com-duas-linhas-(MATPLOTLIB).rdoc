@@ -1,0 +1,82 @@
+= Criar um gráfico usando duas linhas com a biblioteca MATPLOTLIB
+== Instalando a biblioteca:
+Primeiro, abra o seu prompt de comando (cmd) e digite a seguinte instrução:
+  pip install matplotlib
+Aguarde a instalação ser concluída.
+== Explicando o código:
+=== Incluindo a biblioteca
+Primeiro, importe a biblioteca para ser utilizada.
+
+https://user-images.githubusercontent.com/82621923/197399515-6cb93783-cc7f-41a8-bf2f-a3fdce1f774d.png
+
+=== Observação:
+Estou utilizando os dados a partir de uma fonte externa (mais comum). Caso sua fonte de dados venha do próprio código, basta definir os valores dos eixos.
+
+=== Estrutura dos dados na fonte:
+https://user-images.githubusercontent.com/82621923/197400125-860d5c75-9ca2-4688-a829-60b2be567561.png
+
+Os dados estão sendo salvos da seguinte forma: valor de x, valor de y quebra linha (contra barra n)
+
+=== Leitura dos dados:
+Utilize a função with para realizar a leitura do arquivo:
+
+https://user-images.githubusercontent.com/82621923/197399667-f4fe2c6b-2d15-48fd-aba2-a8aa808fa971.png
+
+Dessa forma, o arquivo "dadosPID.txt" está sendo aberto no modo de leitura ('r') com o nome "fonte".
+
+Em seguida, os dados desse arquivo estão sendo lidos e copiados para a variável "dadosPID".
+
+=== Definição das variáveis:
+Para plotar o gráfico, é preciso que sejam definidas duas variáveis do tipo lista, cada uma referente a um eixo.
+
+https://user-images.githubusercontent.com/82621923/197400002-a4a4cc1b-c3b2-4c28-9285-528ab2a4d29e.png
+
+=== Realizando a divisão dos dados lidos.
+https://user-images.githubusercontent.com/82621923/197400080-ef4a0ea2-0be1-421f-8499-fe4b9b49e947.png
+
+A função dados.split divide a fonte de dados em linhas, que são armazenados na variavel linhas.
+
+A função IF verifica se a linha está vazia, ou seja, se é a última linha do txt.
+
+Caso não seja a ultima linha, os dados da variável linha (por exemplo: "9,17") vão ser separados em cada uma das suas variáveis. Ou seja, x recebe 9 e y recebe 17.
+
+As funções x.append e y.apped servem para adicionar na última posição da lista os valores separados na linha acima.
+
+=== Plotando o gráfico:
+https://user-images.githubusercontent.com/82621923/197400488-3ca061b2-5020-4620-a83b-149e70833219.png
+
+Dentro da função plotter.plot(), basta informar qual variável deve ser plotada no eixo x e qual variável deve ser plotada no eixo y. 
+
+E então chamar a função que mostra a janela do gráfico.
+
+== Código completo plotando dois gráficos:
+    #VOCÊ DEVE CRIAR DOIS ARQUIVOS PARA SEREM AS FONTES DE DADOS.
+    import matplotlib.pyplot as ploter
+
+    with open('dadosPID.txt', 'r') as fonte:
+        dadosPID = fonte.read()
+    with open('dadosSET.txt', 'r') as fonte:
+        dadosSET = fonte.read()
+
+    xPID, yPID = [], []
+    xSET, ySET = [], []
+
+    for linha in dadosPID.split('\n'):
+        if len(linha) == 0:
+            continue
+        xi, yi = linha.split(',')
+        xPID.append(float(xi))
+        yPID.append(float(yi))
+
+
+    for linha in dadosSET.split('\n'):
+        if len(linha) == 0:
+            continue
+        xi, yi = linha.split(',')
+        xSET.append(float(xi))
+        ySET.append(float(yi))
+
+
+    ploter.plot(xSET,ySET)
+    ploter.plot(xPID,yPID)
+    ploter.show()
