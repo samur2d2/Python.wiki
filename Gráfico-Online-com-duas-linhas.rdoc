@@ -2,8 +2,13 @@
 Para utilizar os cógidos, é preciso ter a biblioteca matplolib instalada.
 
 É necessário criar um arquivo para cada código mostrado abaixo.
+Também é necessário, inicialmente, criar três arquivos de texto, com os nomes "dadosLAST.txt", "dadosPID_23102022.txt" e "dadosSET_23102022.txt"
 
 Para rodar a simulação, basta executar o código com nome mainAdd e, em seguida, o código com nome mainGraficoOnline.
+
+A imagem abaixo ilustra todos os arquivos que devem ser criados:
+
+https://user-images.githubusercontent.com/82621923/197423635-5f7da69f-49bc-4c0c-90ec-dcda1c04ff8c.png
 
 == Código do gráfico (name: mainGraficoOnline):
     import matplotlib.pyplot as plotter
